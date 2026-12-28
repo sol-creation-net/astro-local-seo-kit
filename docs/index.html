@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Astro Local SEO Kit — JSON-LD Generator &amp; Checkliste (DACH)</title>
   <meta name="description" content="Kostenloser LocalBusiness JSON-LD Generator &amp; Local-SEO-/BFSG-Checkliste für schnelle statische Astro-Websites im deutschsprachigen Raum. Open Source von Sol Creation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141318' stroke='%23c81d3d' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='13' fill='%23f4c430'%3ESC%3C/text%3E%3C/svg%3E" />
   <link rel="canonical" href="https://sol-creation-net.github.io/astro-local-seo-kit/" />
   <style>
     :root { --bg:#faf9f7; --card:#fff; --ink:#16151a; --muted:#565866; --line:#e4e3e8; --accent:#c81d3d; --code-bg:#141318; --code-ink:#f4f2ee; }
@@ -120,7 +121,7 @@
     const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
     const out = document.getElementById('output');
     function build() {
-      const origin = (els.bUrl.value.trim() || 'https://www.beispiel-betrieb.de').replace(//+$/, '');
+      const origin = (els.bUrl.value.trim() || 'https://www.beispiel-betrieb.de').replace(new RegExp('/+$'), '');
       const businessId = origin + '/#business';
       const areas = els.bAreas.value.split(',').map(s => s.trim()).filter(Boolean);
       const sameAs = els.bSameAs.value.split('\n').map(s => s.trim()).filter(Boolean);
