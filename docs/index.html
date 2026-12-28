@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Astro Local SEO Kit — JSON-LD Generator &amp; Checkliste (DACH)</title>
+  <meta name="description" content="Kostenloser LocalBusiness JSON-LD Generator &amp; Local-SEO-/BFSG-Checkliste für schnelle statische Astro-Websites im deutschsprachigen Raum. Open Source von Sol Creation." />
+  <link rel="canonical" href="https://sol-creation-net.github.io/astro-local-seo-kit/" />
+  <style>
+    :root { --bg:#faf9f7; --card:#fff; --ink:#16151a; --muted:#565866; --line:#e4e3e8; --accent:#c81d3d; --code-bg:#141318; --code-ink:#f4f2ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+    .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:32px; }
+    .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); background:#fdecef; padding:4px 10px; border-radius:999px; }
+    h1 { margin:8px 0 6px; font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.15; letter-spacing:-.02em; }
+    .lead { margin:0; color:var(--muted); max-width:68ch; }
+    .nav-links { display:flex; gap:12px; flex-wrap:wrap; }
+    .nav-links a { text-decoration:none; font-weight:600; font-size:14px; color:var(--ink); border:1px solid var(--line); background:var(--card); padding:8px 14px; border-radius:10px; }
+    .nav-links a:hover { border-color:var(--ink); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+    h2 { margin:0 0 16px; font-size:1.15rem; }
+    .field { margin-bottom:14px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+    label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+    input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
+    pre { margin:0; padding:18px; border-radius:12px; background:var(--code-bg); color:var(--code-ink); overflow-x:auto; font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; max-height:520px; }
+    .actions { display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+    button { cursor:pointer; border:0; border-radius:10px; padding:9px 15px; font:600 14px/1 inherit; background:var(--ink); color:#fff; }
+    button.sec { background:#fff; color:var(--ink); border:1px solid var(--line); }
+    button:hover { opacity:.92; }
+    .check-section { margin-top:28px; }
+    .checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .check-item { display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; font-size:14px; cursor:pointer; }
+    .check-item input { width:auto; margin-top:3px; }
+    footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    footer a { color:var(--ink); font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">Open Source · MIT</span>
+        <h1>Astro Local SEO Kit</h1>
+        <p class="lead">Interaktiver <code>LocalBusiness</code> JSON-LD Generator &amp; Praxis-Checkliste für schnelle statische Astro-Websites im DACH-Raum.</p>
+      </div>
+      <nav class="nav-links" aria-label="Projekt-Links">
+        <a href="https://github.com/sol-creation-net/astro-local-seo-kit">GitHub Repository</a>
+        <a href="https://www.sol-creation.net/">Sol Creation</a>
+      </nav>
+    </header>
+    <main>
+      <div class="grid">
+        <section class="card" aria-labelledby="form-heading">
+          <h2 id="form-heading">1. Unternehmensdaten (NAP &amp; Region)</h2>
+          <div class="row">
+            <div class="field"><label for="bName">Firmenname</label><input id="bName" value="Musterbetrieb GmbH" /></div>
+            <div class="field">
+              <label for="bType">Schema.org Typ</label>
+              <select id="bType">
+                <option value="LocalBusiness">LocalBusiness (Allgemein)</option>
+                <option value="ProfessionalService">ProfessionalService (Dienstleister / Studio)</option>
+                <option value="HomeAndConstructionBusiness">HomeAndConstructionBusiness (Handwerk)</option>
+                <option value="MedicalBusiness">MedicalBusiness (Praxis)</option>
+                <option value="Restaurant">Restaurant / Gastronomie</option>
+                <option value="AutoRepair">AutoRepair / KFZ-Betrieb</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="bUrl">Kanonische Website-URL</label><input id="bUrl" value="https://www.beispiel-betrieb.de/" /></div>
+          <div class="field"><label for="bDesc">Kurzbeschreibung</label><textarea id="bDesc" rows="2">Regionaler Meisterbetrieb für moderne Gebäudetechnik und Beratung in Oberbayern.</textarea></div>
+          <div class="row">
+            <div class="field"><label for="bStreet">Straße &amp; Hausnummer</label><input id="bStreet" value="Musterstraße 12" /></div>
+            <div class="field"><label for="bZip">PLZ</label><input id="bZip" value="85368" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="bCity">Ort</label><input id="bCity" value="Moosburg an der Isar" /></div>
+            <div class="field"><label for="bRegion">Bundesland / Region</label><input id="bRegion" value="Bayern" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="bTel">Telefon</label><input id="bTel" value="+49 8761 000000" /></div>
+            <div class="field"><label for="bEmail">E-Mail</label><input id="bEmail" value="info@beispiel-betrieb.de" /></div>
+          </div>
+          <div class="field"><label for="bAreas">Einzugsgebiet (kommagetrennt)</label><input id="bAreas" value="Moosburg an der Isar, Freising, Landshut, Erding" /></div>
+          <div class="field"><label for="bSameAs">Verifizierte Profile / sameAs (1 URL pro Zeile)</label><textarea id="bSameAs" rows="2">https://www.linkedin.com/company/beispiel-betrieb</textarea></div>
+        </section>
+        <section class="card" aria-labelledby="out-heading">
+          <h2 id="out-heading">2. Valides JSON-LD (Astro-fertig)</h2>
+          <div class="actions">
+            <button type="button" id="copyBtn">JSON-LD kopieren</button>
+            <button type="button" class="sec" id="copyScriptBtn">Als &lt;script&gt;-Tag kopieren</button>
+          </div>
+          <pre id="output" aria-live="polite"></pre>
+        </section>
+      </div>
+      <section class="card check-section" aria-labelledby="check-heading">
+        <h2 id="check-heading">3. DACH Launch-Checkliste (4× 100 PageSpeed, Local SEO &amp; BFSG)</h2>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" /> <span>Exakt eine kanonische URL (301 auf <code>https://www.</code>, keine Weiterleitungsketten)</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>NAP-Daten identisch auf Website, Impressum, JSON-LD, Google, Bing &amp; Apple</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>Schriften lokal gehostet (<code>.woff2</code>), keine externen Google Fonts / Tracking-Cookies</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>Hero-Bild als WebP/AVIF mit explizitem <code>width</code>/<code>height</code> &amp; <code>fetchpriority="high"</code></span></label>
+          <label class="check-item"><input type="checkbox" /> <span>Kontrast &ge; 4,5:1, sichtbarer Tastatur-Fokus (<code>:focus-visible</code>) &amp; saubere Labels (BFSG)</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>Sitemap-XML, <code>robots.txt</code> &amp; IndexNow-Key-Datei im Root nach dem Build verifiziert</span></label>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Entwickelt &amp; gepflegt von <a href="https://www.sol-creation.net/">Sol Creation — Webdesign, Apps &amp; Local SEO in Moosburg an der Isar</a></span>
+      <span>MIT-Lizenz · <a href="https://github.com/sol-creation-net/astro-local-seo-kit">Quellcode auf GitHub</a></span>
+    </footer>
+  </div>
+  <script>
+    const ids = ['bName','bType','bUrl','bDesc','bStreet','bZip','bCity','bRegion','bTel','bEmail','bAreas','bSameAs'];
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const out = document.getElementById('output');
+    function build() {
+      const origin = (els.bUrl.value.trim() || 'https://www.beispiel-betrieb.de').replace(//+$/, '');
+      const businessId = origin + '/#business';
+      const areas = els.bAreas.value.split(',').map(s => s.trim()).filter(Boolean);
+      const sameAs = els.bSameAs.value.split('\n').map(s => s.trim()).filter(Boolean);
+      const business = {
+        '@type': els.bType.value, '@id': businessId, name: els.bName.value.trim(), url: origin + '/', description: els.bDesc.value.trim(),
+        ...(els.bTel.value.trim() ? { telephone: els.bTel.value.trim() } : {}),
+        ...(els.bEmail.value.trim() ? { email: els.bEmail.value.trim() } : {}),
+        address: { '@type': 'PostalAddress', streetAddress: els.bStreet.value.trim(), postalCode: els.bZip.value.trim(), addressLocality: els.bCity.value.trim(), ...(els.bRegion.value.trim() ? { addressRegion: els.bRegion.value.trim() } : {}), addressCountry: 'DE' },
+        ...(areas.length ? { areaServed: areas.map(name => ({ '@type': 'AdministrativeArea', name })) } : {}),
+        ...(sameAs.length ? { sameAs } : {})
+      };
+      return JSON.stringify({ '@context': 'https://schema.org', '@graph': [ business, { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: els.bName.value.trim(), inLanguage: 'de-DE', publisher: { '@id': businessId } } ] }, null, 2);
+    }
+    const render = () => { out.textContent = build(); };
+    ids.forEach(id => els[id].addEventListener('input', render));
+    render();
+    document.getElementById('copyBtn').addEventListener('click', async e => { await navigator.clipboard.writeText(build()); e.target.textContent = 'Kopiert ✓'; setTimeout(() => e.target.textContent = 'JSON-LD kopieren', 1500); });
+    document.getElementById('copyScriptBtn').addEventListener('click', async e => { await navigator.clipboard.writeText('<scr' + 'ipt type="application/ld+json">\n' + build() + '\n</scr' + 'ipt>'); e.target.textContent = 'Kopiert ✓'; setTimeout(() => e.target.textContent = 'Als <script>-Tag kopieren', 1500); });
+  </script>
+</body>
+</html>
